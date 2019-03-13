@@ -8,24 +8,20 @@ How can look OOP argument parsing?
 ```c++
 int main(int argc, char **argv)
 {
-    auto app = make_shared<oorgs::Application>(
-        argc,
-        argv,
-        // Global options
-        make_shared<oorgs::Option>('h', "host"),
-        make_shared<oorgs::Option>('p', "port"),
-        // Commands
-        make_shared<oorgs::Command>('add', make_shared<AddCommand>()),
-        make_shared<oorgs::Command>('remove', make_shared<RemoveCommand>()),
-        make_shared<oorgs::Command>('pull', make_shared<PullCommand>())
-    );
-
-    app->run();
-);
+    // This is a old procedural entry point
+    // In this place we have unparsed command line
+} 
 ```
 
-Commandline processing for global options.
-All values store in option collection, and pass to Application specific commands classes.
-Each command can specify locals options and positional args.
+In true OOP we shift entry point deeper to Object Oriented composition.
+We can have some objects, each is entry point for specific arguments.
 
-This is idea. 
+```c++
+Command::run(const shared_ptr<Args> &args)
+{
+     // This is new, object oriented entry point.
+     // We can have many such.
+     // args - is is not only global and local command options
+     // This can contain application settings from config or env
+}
+```
